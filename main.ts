@@ -27,6 +27,23 @@ function main(): void {
     }
   }
 
+  // Content coverage: the brief requires all four grievances plus a star
+  // verdict. Fail fast here if a future edit of the line drops one, instead
+  // of writing an incomplete review.
+  const REQUIRED: [string, string][] = [
+    ["food", "food service"],
+    ["door", "closed doors"],
+    ["laptop", "laptop-as-bed"],
+    ["3am", "3am zoomies"],
+    ["star", "star rating verdict"],
+  ];
+  const lowered = ENTRY.toLowerCase();
+  for (const [needle, element] of REQUIRED) {
+    if (!lowered.includes(needle)) {
+      throw new Error(`entry is missing the brief element: ${element}`);
+    }
+  }
+
   mkdirSync("/output", { recursive: true });
   writeFileSync("/output/entry.txt", ENTRY, "utf8");
 
